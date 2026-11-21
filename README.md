@@ -2,6 +2,8 @@
 
 **Live:** https://sjgant80-hub.github.io/kar-conform/
 
+This repository is a cell of the [estate genome](https://sjgant80-hub.github.io/estate-genome/): its `seed.json` and `genome/` let the birth check run its judge (Kar-Conform's own validation), its lane, its health and its tombstone, on every push.
+
 Deterministic JSON Schema conformance for AI structured output — **no LLM judge**. Paste the schema
 (the contract) and one or more model outputs; Kar-Conform gives a PASS/FAIL with the exact violation
 paths, plus a canonicalized SHA-256 hash per output so reformatting (key order, whitespace) is told

@@ -1,0 +1,157 @@
+{
+  "genome": "1",
+  "name": "kar-conform",
+  "kind": "tool",
+  "purpose": "Checks an AI model's structured output against its JSON Schema contract with no AI judge: PASS or FAIL with the exact path of every violation, and a hash that tells reformatting apart from real drift.",
+  "lane": {
+    "id": "schema-conformance",
+    "accepts": "a JSON Schema (an object, or true or false) and one model output as its raw text",
+    "refuses": "anything that is not a schema and an output's text, such as a list in place of a schema, an output already parsed into an object, or a question about whether the output is true"
+  },
+  "interface": {
+    "in": "{\"schema\":<JSON Schema>,\"json\":\"<the model output's raw text>\"}",
+    "out": "PASS or FAIL with every violation's path and message, and the output's canonical SHA-256 hash"
+  },
+  "judge": {
+    "what": "a model output is right when it parses as JSON and Kar-Conform's own validator finds no violation of the schema; a rule the validator does not check fails the output rather than passing it; shape, never truth",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "schema": {
+          "title": "extracted_person",
+          "type": "object",
+          "required": [
+            "name",
+            "age",
+            "email",
+            "tags"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "age": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 130
+            },
+            "email": {
+              "type": "string",
+              "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "active": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "json": "{\n  \"name\": \"Ada Lovelace\",\n  \"age\": 36,\n  \"email\": \"ada@example.com\",\n  \"tags\": [\"mathematician\", \"programmer\"],\n  \"active\": true\n}"
+      },
+      "bad": {
+        "schema": {
+          "title": "extracted_person",
+          "type": "object",
+          "required": [
+            "name",
+            "age",
+            "email",
+            "tags"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "age": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 130
+            },
+            "email": {
+              "type": "string",
+              "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "active": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "json": "{\n  \"name\": \"Ada Lovelace\",\n  \"age\": \"36\",\n  \"email\": \"ada AT example.com\",\n  \"tags\": [],\n  \"extra_field\": \"oops\"\n}"
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "schema": {
+        "title": "extracted_person",
+        "type": "object",
+        "required": [
+          "name",
+          "age",
+          "email",
+          "tags"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 130
+          },
+          "email": {
+            "type": "string",
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "json": "Sorry, I cannot produce JSON for that request."
+    },
+    "outOfLane": {
+      "question": "Is Ada Lovelace really 36?"
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/kar-conform",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-11-21"
+  }
+}
