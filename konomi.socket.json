@@ -1,0 +1,5 @@
+{
+  "v": "konomi-socket/1",
+  "slot": "S3",
+  "why": "Deterministic JSON Schema conformance: it reads a contract and an output and returns PASS/FAIL with the exact violation path, plus a canonical SHA-256 that tells reformatting apart from real content drift. Deciding whether a thing matches its declared structure IS the structure shield, prime 5."
+}

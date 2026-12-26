@@ -1,0 +1,15 @@
+{
+  "record": {
+    "check_method": "read konomi.socket.json and compare the slot; recompute this record hash at the far end",
+    "claim": {
+      "s": "kar-conform",
+      "p": "fills konomi socket",
+      "o": "S3"
+    },
+    "confidence": 0,
+    "provenance": "konomi.socket.json in this repository",
+    "sha256": "2a59dd24ebd641059afaa0a5faea89a5ee879247cc5c54800d3318ed42f19fb8",
+    "status": "provisional"
+  },
+  "v": "seam/1"
+}
